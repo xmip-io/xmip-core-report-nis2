@@ -34,6 +34,7 @@ use report_exposure::{Exposure, Reach};
 use report_safeguard::{Audited, Backup, Duty, Identified, Patched, Retained, Roles, SecondFactor};
 
 /// NIS2.
+#[derive(Clone, Copy, Debug)]
 pub struct Nis2;
 
 const REQUIREMENTS: &[&dyn Requirement] = &[

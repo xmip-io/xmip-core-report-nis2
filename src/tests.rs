@@ -10,7 +10,8 @@ fn it_names_each_requirement_once_cites_it_and_judges_nothing() {
 
 #[test]
 fn each_measure_cites_the_directive_the_swedish_law_and_the_rules_under_it() {
-    let probed = Composed::of(LOCATIONS).probed_with(Box::new(Nis2));
+    let composed = Composed::of(LOCATIONS);
+    let probed = composed.probed_with(&Nis2);
     let measures: Vec<_> = probed
         .rows()
         .filter(|row| row.citation.starts_with("Article 21(2)"))
@@ -34,10 +35,10 @@ fn each_measure_cites_the_directive_the_swedish_law_and_the_rules_under_it() {
 
 #[test]
 fn what_a_node_shows_is_evidence_and_the_entitys_duties_gaps() {
-    let probed = Composed::of(&format!(
+    let composed = Composed::of(&format!(
         "{LOCATIONS}[audit]\nstorage = \"sqlite\"\nconnection = \"a.sqlite\"\n"
-    ))
-    .probed_with(Box::new(Nis2));
+    ));
+    let probed = composed.probed_with(&Nis2);
     let evidence: Vec<&str> = probed
         .rows()
         .filter(|row| row.state == State::Evidence)
